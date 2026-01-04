@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcOrderServer";
+
+package greet;
+
+service OrderService {
+  rpc GetOrder (OrderRequest) returns (OrderResponse);
+  rpc StreamOrders (OrderStreamRequest) returns (stream OrderResponse);
+}
+
+message OrderRequest {
+  int32 order_id = 1;
+}
+
+message OrderStreamRequest {
+  int32 max_orders = 1;
+}
+
+message OrderResponse {
+  int32 order_id = 1;
+  string product_name = 2;
+  double price = 3;
+}
